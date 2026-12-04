@@ -22,7 +22,7 @@ Every outreach brief requires a human decision before it is marked approved. Rej
 - [x] Build a loopback mini CRM with a filterable signal queue, scores, evidence, briefs and decisions stored in LangGraph. Hosted deployment remains open.
 - [x] Record local intake and CRM decision outcomes, response codes and durations. Verify execution IDs from n8n and surface pipeline stages in the CRM.
 - [x] Verify and package the full fictional path with demo setup, limitations, CI, and the existing AI-agent prompt. The [demo guide](DEMO.md) covers the same two accounts used in the n8n smoke and Chrome preview checks.
-- [ ] Publish the standalone GitHub repository and verify the first Actions run when requested. Videos remain deferred.
+- [x] Publish the standalone [GitHub repository](https://github.com/Ryuki0x1/gtm-signal-deep-agent) and verify the [first Actions run](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions/runs/47406680037). Videos remain deferred.
 
 The original PRD proposed n8n, LangGraph, Deep Agents, MCP, Cloudflare D1, React, and LangSmith. These are candidate integrations, not claims about what is currently implemented. No cloud service or model is required for the current slice.
 
