@@ -16,7 +16,7 @@ Signal-to-Pipeline turns fictional buying signals into scored accounts and human
 
 A local n8n webhook routes intake to a LangGraph workflow, which calls a bundled MCP research server and stores each review in a durable SQLite checkpoint. A mini CRM displays the evidence, briefs, decisions and intake activity. Scoring and drafting are deterministic; this demo does not call a model or send outreach.
 
-### From signal to review
+## From signal to review
 
 Fictional accounts enter the queue with a score and review stage. A reviewer can filter the queue before opening a brief.
 
