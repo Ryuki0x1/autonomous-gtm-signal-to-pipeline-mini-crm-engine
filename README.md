@@ -1,6 +1,6 @@
 <div align="center">
 
-![Signal to Pipeline](https://capsule-render.vercel.app/api?type=rect&color=111111&height=150&section=header&text=Signal%20to%20Pipeline&fontSize=42&fontColor=f3f3f3&fontAlignY=50)
+![Signal to Pipeline](https://capsule-render.vercel.app/api?type=waving&color=0:126E69,100:6849A0&height=190&section=header&text=Signal%20to%20Pipeline&fontSize=42&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
 
 **From a buying signal to a brief ready for human review.**
 
@@ -123,3 +123,5 @@ Signals and website evidence are untrusted data. The local flow uses bundled con
 ```text
 Help me set up and extend this Signal-to-Pipeline project for [describe your goal]. Read the README and repository instructions first, run the offline tests and fictional fixture, and explain what is implemented versus planned. Use isolated data; ask before connecting real accounts, scanning unspecified sites, sending messages, spending money, or deploying. Keep credentials and databases out of Git.
 ```
+
+![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:126E69,100:6849A0&height=90&section=footer)
