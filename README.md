@@ -1,8 +1,30 @@
+<div align="center">
+
+![Signal to Pipeline](https://capsule-render.vercel.app/api?type=rect&color=111111&height=150&section=header&text=Signal%20to%20Pipeline&fontSize=42&fontColor=f3f3f3&fontAlignY=50)
+
+**From a buying signal to a brief ready for human review.**
+
+[![Tests](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![MCP](https://img.shields.io/badge/Research-MCP-333333?style=flat-square) ![n8n](https://img.shields.io/badge/Intake-n8n-333333?style=flat-square)
+
+[Interactive demo](DEMO.md) · [Architecture](#workflow) · [Run locally](#try-the-interactive-demo) · [AI agent prompt](#use-with-your-ai-agent)
+
+</div>
+
 # Signal-to-Pipeline
 
 Signal-to-Pipeline turns fictional buying signals into scored accounts and human-reviewed, three-touch outreach briefs.
 
 A local n8n webhook routes intake to a LangGraph workflow, which calls a bundled MCP research server and stores each review in a durable SQLite checkpoint. A mini CRM displays the evidence, briefs, decisions and intake activity. Scoring and drafting are deterministic; this demo does not call a model or send outreach.
+
+### From signal to review
+
+Fictional accounts enter the queue with a score and review stage. A reviewer can filter the queue before opening a brief.
+
+![Fictional account queue showing scores and review stages](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/signal-queue.png)
+
+The review shows the score factors, outreach brief, source evidence, and approval controls together.
+
+![Fictional account review showing scoring, outreach brief and decision controls](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/signal-review.png)
 
 ## Try the interactive demo
 
