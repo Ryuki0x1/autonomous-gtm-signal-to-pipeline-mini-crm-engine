@@ -1,6 +1,21 @@
 # Signal-to-Pipeline
 
-Signal-to-Pipeline turns fictional buying signals into scored accounts and three-touch outreach briefs. A local n8n webhook routes intake to LangGraph, which calls a bundled MCP research server and stores each review in a durable SQLite checkpoint. The mini CRM displays evidence, review decisions, and intake activity. See [the full fictional demo](DEMO.md).
+Signal-to-Pipeline turns fictional buying signals into scored accounts and human-reviewed, three-touch outreach briefs.
+
+A local n8n webhook routes intake to a LangGraph workflow, which calls a bundled MCP research server and stores each review in a durable SQLite checkpoint. A mini CRM displays the evidence, briefs, decisions and intake activity. Scoring and drafting are deterministic; this demo does not call a model or send outreach.
+
+## Try the interactive demo
+
+The [demo guide](DEMO.md) walks through two fictional accounts, their scores and evidence, approval and rejection, and a duplicate delivery. It uses a temporary local n8n instance and needs Python 3.11+, Node.js and n8n 2.50.7. From the repository root, in a Python virtual environment:
+
+```sh
+python -m pip install -r requirements.txt
+python smoke_n8n.py /path/to/node_modules/n8n/bin/n8n --preview
+```
+
+Open `http://127.0.0.1:8788/` when the CRM URL appears; press Enter in the terminal to end the session. The guide includes installation and port details. For a dependency-free first check, use the intake commands below.
+
+The [first GitHub Actions run](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions/runs/47406680037) and local n8n smoke test provide evidence for the published demo. The smoke test exercises the webhook, validation, duplicate and conflict handling, review outcomes and activity; it is not a hosted or live-customer integration.
 
 ## Run the first slice
 
@@ -71,12 +86,12 @@ Discovery lists tools from the separately installed toolkit without scanning web
 
 ```mermaid
 flowchart LR
-  A[Local n8n webhook] --> B[Validate and deduplicate]
-  B --> C[(Durable state)]
-  C --> D[MCP research and scoring]
-  D --> E[Draft outreach brief and checkpoint]
-  E --> G[Mini CRM]
-  G --> F[Human decision]
+  A[Local n8n webhook] -->|fictional signal| B[Validate and deduplicate]
+  B --> C[LangGraph review]
+  D[Bundled MCP fixtures] -->|evidence| C
+  C <-->|checkpoint| E[(SQLite)]
+  C -->|brief| F[Mini CRM]
+  F -->|approve or reject| C
 ```
 
 Signals and website evidence are untrusted data. The local flow uses bundled content and sends no messages. See [SCOPE.md](SCOPE.md) for the full checklist and remaining work.
