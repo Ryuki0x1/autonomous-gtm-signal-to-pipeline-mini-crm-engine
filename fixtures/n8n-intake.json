@@ -1,0 +1,81 @@
+{
+  "name": "Signal-to-Pipeline | Fictional intake",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b49e2c1d-28de-4484-9ef3-d2887ffaac39",
+      "name": "Receive fictional signal",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "7895ac74-ee2e-4feb-b955-b5d0a7601c04",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "signal-to-pipeline-fictional",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "81f575f1-d114-4288-8b87-01ab583d3f3e",
+      "name": "Ingest signal and prepare review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [280, 0],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8788/signals",
+        "sendHeaders": true,
+        "headerParameters": {"parameters": [{"name": "X-N8n-Execution-Id", "value": "={{ $execution.id }}"}]},
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "={{ ($json.headers['content-type'] || '').split(';')[0].trim().toLowerCase() === 'application/json' ? 'application/json' : 'application/octet-stream' }}",
+        "body": "={{ JSON.stringify($json.body ?? null) }}",
+        "options": {
+          "redirect": {"redirect": {"followRedirects": false}},
+          "response": {"response": {"fullResponse": true, "neverError": true, "responseFormat": "json"}},
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "4b357846-5b42-43d7-87b0-4eb05d19dc58",
+      "name": "Return intake result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [560, -80],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {"responseCode": "={{ $json.statusCode }}"}
+      }
+    },
+    {
+      "id": "42cef547-af67-476e-b0ae-dedca2d92742",
+      "name": "Return retryable failure",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [560, 120],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\":\"unavailable\",\"retryable\":true}",
+        "options": {"responseCode": 503}
+      }
+    }
+  ],
+  "connections": {
+    "Receive fictional signal": {"main": [[{"node": "Ingest signal and prepare review", "type": "main", "index": 0}]]},
+    "Ingest signal and prepare review": {"main": [
+      [{"node": "Return intake result", "type": "main", "index": 0}],
+      [{"node": "Return retryable failure", "type": "main", "index": 0}]
+    ]}
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

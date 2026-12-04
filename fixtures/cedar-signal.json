@@ -1,0 +1,7 @@
+{
+  "source": "fictional-feed",
+  "event_id": "cedar-funding-001",
+  "domain": "cedar.example",
+  "signal_type": "funding_round",
+  "text": "Fictional report of Cedar raising funding to expand its operations software."
+}

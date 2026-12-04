@@ -1,0 +1,7 @@
+{
+  "source": "fictional-feed",
+  "event_id": "juniper-release-001",
+  "domain": "juniper.example",
+  "signal_type": "github_release",
+  "text": "Juniper Studio released a fictional developer portal."
+}

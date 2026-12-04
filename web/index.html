@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal to Pipeline</title>
+  <link rel="stylesheet" href="/crm.css">
+  <script src="/crm.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="top"><div class="top-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Signal to Pipeline</div>
+    <nav aria-label="Workspace"><button id="pipeline-tab" aria-current="page">Pipeline</button><button id="activity-tab">Activity</button></nav>
+    <span class="mode"><i aria-hidden="true"></i> Fictional workspace</span>
+  </div></header>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="heading"><div><h1 id="view-title">Signal pipeline</h1><p id="view-description">Review evidence and decide which outreach briefs to keep.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+    <p id="feedback" role="status"></p>
+    <section id="pipeline-view" aria-labelledby="view-title">
+      <dl class="metrics" id="pipeline-metrics"></dl>
+      <div class="workspace">
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="panel-head"><div><h2 id="queue-title">Signal queue</h2><p>Up to 100 recent signals</p></div><label class="sr-only" for="stage">Filter by stage</label><select id="stage"><option value="all">All stages</option><option value="awaiting_review">Awaiting review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="needs_retry">Needs retry</option><option value="received">Received</option><option value="state_conflict">State conflict</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">Account / signal</th><th scope="col">Stage</th><th scope="col">Score</th></tr></thead><tbody id="queue-rows"></tbody></table></div>
+          <p class="empty" id="empty-queue" hidden></p>
+        </section>
+        <section class="panel review" aria-labelledby="review-title">
+          <div class="panel-head"><div><h2 id="review-title" tabindex="-1">Review brief</h2><p id="review-meta" hidden></p></div><span class="pill" id="review-stage" hidden></span></div>
+          <p class="empty" id="review-message">Select a signal to inspect its brief.</p>
+          <div id="review-content" hidden>
+            <div class="section" id="scoring" hidden><div class="score-heading"><h3>Fit score</h3><strong id="review-score"></strong></div><dl id="factors" class="factors"></dl></div>
+            <div class="section"><h3>Outreach brief</h3><div id="draft" class="draft"></div></div>
+            <details class="section"><summary>Source evidence</summary><dl id="evidence" class="evidence"></dl></details>
+            <div id="saved-decision" class="section" hidden><h3>Review decision</h3><p id="saved-notes"></p></div>
+            <form id="decision" class="section" hidden><label for="notes">Review notes <span>Optional</span></label><textarea id="notes" maxlength="1000" rows="2" placeholder="Record your reasoning"></textarea><div class="actions"><button class="secondary" type="submit" value="reject">Reject brief</button><button class="primary" type="submit" value="approve">Approve brief</button></div></form>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="activity-view" aria-labelledby="view-title" hidden>
+      <dl class="metrics" id="activity-metrics"></dl>
+      <section class="panel" aria-labelledby="activity-title"><div class="panel-head"><div><h2 id="activity-title">Recent activity</h2><p>Last 50 intake and CRM events · UTC</p></div></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Activity table"><table class="activity-table"><thead><tr><th scope="col">Time</th><th scope="col">Action</th><th scope="col">Outcome</th><th scope="col">HTTP</th><th scope="col">Duration</th><th scope="col">n8n run</th></tr></thead><tbody id="activity-rows"></tbody></table></div><p class="empty" id="empty-activity" hidden>Activity appears after a signal or review reaches the workspace.</p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

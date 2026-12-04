@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.env
+.env.*
+!.env.example
+.venv/
+.deps/
+.local-n8n/
+node-compile-cache/
