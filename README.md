@@ -106,6 +106,10 @@ Discovery lists tools from the separately installed toolkit without scanning web
 
 ## Workflow
 
+This reconstruction shows the four nodes in the exported n8n intake workflow. The local bridge validates the event and starts the LangGraph review.
+
+![Reconstruction of the n8n intake workflow with normal and connection error responses](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/n8n-workflow-reconstruction.png)
+
 ```mermaid
 flowchart LR
   A[Local n8n webhook] -->|fictional signal| B[Validate and deduplicate]
