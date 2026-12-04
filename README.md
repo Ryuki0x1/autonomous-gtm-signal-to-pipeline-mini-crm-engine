@@ -1,16 +1,16 @@
 <div align="center">
 
-![Signal to Pipeline](https://capsule-render.vercel.app/api?type=waving&color=0:126E69,100:6849A0&height=190&section=header&text=Signal%20to%20Pipeline&fontSize=42&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
+![Autonomous GTM Signal-to-Pipeline & Mini-CRM Engine](https://capsule-render.vercel.app/api?type=waving&color=0:126E69,100:6849A0&height=190&section=header&text=Autonomous%20GTM%20Signal-to-Pipeline&fontSize=33&fontColor=ffffff&fontAlignY=33&desc=Mini-CRM%20Engine&descAlignY=55&animation=fadeIn)
 
 **From a buying signal to a brief ready for human review.**
 
-[![Tests](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![MCP](https://img.shields.io/badge/Research-MCP-333333?style=flat-square) ![n8n](https://img.shields.io/badge/Intake-n8n-333333?style=flat-square)
+[![Tests](https://github.com/Ryuki0x1/autonomous-gtm-signal-to-pipeline-mini-crm-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/autonomous-gtm-signal-to-pipeline-mini-crm-engine/actions) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-333333?style=flat-square) ![MCP](https://img.shields.io/badge/Research-MCP-333333?style=flat-square) ![n8n](https://img.shields.io/badge/Intake-n8n-333333?style=flat-square)
 
 [Interactive demo](DEMO.md) · [Architecture](#workflow) · [Run locally](#try-the-interactive-demo) · [AI agent prompt](#use-with-your-ai-agent)
 
 </div>
 
-# Signal-to-Pipeline
+# Autonomous GTM Signal-to-Pipeline & Mini-CRM Engine
 
 Signal-to-Pipeline turns fictional buying signals into scored accounts and human-reviewed, three-touch outreach briefs.
 
@@ -37,7 +37,7 @@ python smoke_n8n.py /path/to/node_modules/n8n/bin/n8n --preview
 
 Open `http://127.0.0.1:8788/` when the CRM URL appears; press Enter in the terminal to end the session. The guide includes installation and port details. For a dependency-free first check, use the intake commands below.
 
-The [first GitHub Actions run](https://github.com/Ryuki0x1/gtm-signal-deep-agent/actions/runs/47406680037) and local n8n smoke test provide evidence for the published demo. The smoke test exercises the webhook, validation, duplicate and conflict handling, review outcomes and activity; it is not a hosted or live-customer integration.
+The [first GitHub Actions run](https://github.com/Ryuki0x1/autonomous-gtm-signal-to-pipeline-mini-crm-engine/actions/runs/47406680037) and local n8n smoke test provide evidence for the published demo. The smoke test exercises the webhook, validation, duplicate and conflict handling, review outcomes and activity; it is not a hosted or live-customer integration.
 
 ## Run the first slice
 
